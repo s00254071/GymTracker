@@ -67,6 +67,10 @@ interface GymDao {
     @Query("SELECT * FROM sessions ORDER BY id DESC")
     fun getSessions(): Flow<List<Session>>
 
+    // used by the reminder worker to see if you trained today
+    @Query("SELECT COUNT(*) FROM sessions WHERE date = :date")
+    suspend fun countSessionsOn(date: String): Int
+
     // CREATE
     @Insert
     suspend fun addWorkout(workout: Workout): Long

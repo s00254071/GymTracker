@@ -70,6 +70,9 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.5.1")
     implementation("androidx.camera:camera-view:1.5.1")
 
+    // WorkManager for the daily reminder
+    implementation("androidx.work:work-runtime-ktx:2.11.2")
+
     // Coil, shows the saved photo the right way up
     implementation("io.coil-kt.coil3:coil-compose:3.3.0")
 }
