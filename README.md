@@ -5,7 +5,7 @@ An Android app for keeping track of your gym workouts. You can make workouts, lo
 Made for the Mobile Application Development module at ATU Sligo.
 
 **Student:** Mehmet Ali Buk (S00254071)
-**Prototype:** _add your Figma link here_
+**Prototype:** https://s00254071.github.io/GymTracker/ (clickable, made from my Figma wireframes)
 **Demo video:** _add the video name / link here_
 
 ---
