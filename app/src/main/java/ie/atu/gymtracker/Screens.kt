@@ -380,9 +380,26 @@ fun LogSessionScreen(navController: NavController, vm: GymViewModel, id: Int) {
         return
     }
 
+    // proximity sensor: waving over the phone ticks the next exercise that isn't done
+    val hasProximity = rememberProximityWave {
+        val next = item.exercises.indices.firstOrNull { it !in ticked }
+        if (next != null) {
+            ticked = ticked + next
+        }
+    }
+
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text(item.workout.name, style = MaterialTheme.typography.headlineMedium)
         Text("Tick each exercise when you finish it")
+
+        if (hasProximity) {
+            Text(
+                "Hands full? Wave your hand over the top of the phone to tick the next one.",
+                color = MaterialTheme.colorScheme.primary
+            )
+        } else {
+            Text("Proximity sensor not available on this phone")
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         LazyColumn(modifier = Modifier.weight(1f)) {

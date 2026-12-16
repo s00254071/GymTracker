@@ -1,8 +1,10 @@
 package ie.atu.gymtracker
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -22,6 +24,17 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
 
     val sessions: StateFlow<List<Session>> =
         dao.getSessions().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    // settings are small so they're kept in SharedPreferences, not the database
+    private val prefs = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    private val _autoDark = MutableStateFlow(prefs.getBoolean("autoDark", false))
+    val autoDark: StateFlow<Boolean> = _autoDark
+
+    fun changeAutoDark(on: Boolean) {
+        _autoDark.value = on
+        prefs.edit().putBoolean("autoDark", on).apply()
+    }
 
     // old is null when it's a brand new workout
     fun saveWorkout(old: Workout?, name: String, exercises: List<Exercise>) {
