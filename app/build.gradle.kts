@@ -62,4 +62,14 @@ dependencies {
 
     // ViewModel for compose
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+
+    // CameraX
+    implementation("androidx.camera:camera-core:1.5.1")
+    implementation("androidx.camera:camera-camera2:1.5.1")
+    implementation("androidx.camera:camera-lifecycle:1.5.1")
+    implementation("androidx.camera:camera-view:1.5.1")
+
+    // Coil, shows the saved photo the right way up
+    implementation("io.coil-kt.coil3:coil-compose:3.3.0")
 }

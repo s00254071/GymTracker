@@ -30,9 +30,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil3.compose.AsyncImage
+import java.io.File
 
 // ---------- HOME ----------
 
@@ -126,6 +129,19 @@ fun DetailScreen(navController: NavController, vm: GymViewModel, id: Int) {
         Spacer(modifier = Modifier.height(16.dp))
 
         LazyColumn(modifier = Modifier.weight(1f)) {
+            // progress photo at the top if there is one
+            if (item.workout.photo != "") {
+                item {
+                    AsyncImage(
+                        model = File(item.workout.photo),
+                        contentDescription = "Progress photo for ${item.workout.name}",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxWidth().height(200.dp)
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+            }
+
             items(item.exercises) { exercise ->
                 ExerciseCard(exercise)
             }
@@ -151,6 +167,13 @@ fun DetailScreen(navController: NavController, vm: GymViewModel, id: Int) {
                 modifier = Modifier.weight(1f)
             ) {
                 Text("Delete")
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            OutlinedButton(
+                onClick = { navController.navigate("camera/$id") },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Photo")
             }
         }
 

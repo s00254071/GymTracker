@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.io.File
 import java.time.LocalDate
 
 // one ViewModel shared by all the screens
@@ -40,8 +41,23 @@ class GymViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteWorkout(item: WorkoutWithExercises) {
         viewModelScope.launch {
+            deletePhotoFile(item.workout.photo)
             dao.deleteExercises(item.workout.id)
             dao.deleteWorkout(item.workout)
+        }
+    }
+
+    fun setPhoto(workout: Workout, path: String) {
+        viewModelScope.launch {
+            // get rid of the old photo so they don't pile up
+            deletePhotoFile(workout.photo)
+            dao.updateWorkout(workout.copy(photo = path))
+        }
+    }
+
+    private fun deletePhotoFile(path: String) {
+        if (path != "") {
+            File(path).delete()
         }
     }
 

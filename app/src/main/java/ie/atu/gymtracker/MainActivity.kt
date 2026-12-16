@@ -70,6 +70,10 @@ fun GymApp(vm: GymViewModel) {
                 val id = entry.arguments?.getString("id")?.toInt() ?: 0
                 LogSessionScreen(navController, vm, id)
             }
+            composable("camera/{id}") { entry ->
+                val id = entry.arguments?.getString("id")?.toInt() ?: 0
+                CameraScreen(navController, vm, id)
+            }
         }
     }
 }
